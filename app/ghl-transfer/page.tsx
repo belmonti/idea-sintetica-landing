@@ -173,8 +173,65 @@ const FAQS = [
 export default function GhlTransferPage() {
   const currentStage = PRICING_CONFIG.stages[PRICING_CONFIG.activeStageIndex];
 
+  const softwareJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'GHL-TRANSFER',
+    alternateName: 'GHL-TRANSFER BY Idea Sintética',
+    applicationCategory: 'BrowserApplication',
+    applicationSubCategory: 'Automation & CRM Workflow Transfer Utility',
+    operatingSystem: 'Google Chrome',
+    softwareVersion: '1.8.1',
+    url: 'https://ideasintetica.pro/ghl-transfer',
+    installUrl: CHROME_STORE_URL,
+    downloadUrl: CHROME_STORE_URL,
+    image: 'https://ideasintetica.pro/assets/ghl-transfer/workflows-preview.png',
+    description:
+      'Extensión de Google Chrome desarrollada por Idea Sintética para exportar e importar automatizaciones (workflows) entre subcuentas de GoHighLevel, incluso de agencias diferentes, mediante archivos JSON locales y siempre en estado borrador.',
+    inLanguage: 'es',
+    author: {
+      '@type': 'Organization',
+      name: 'Idea Sintética',
+      url: 'https://ideasintetica.pro',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Idea Sintética',
+      url: 'https://ideasintetica.pro',
+    },
+    featureList: [
+      'Exportación local de workflows de GoHighLevel en formato JSON',
+      'Importación en estado borrador sobre un workflow vacío en destino',
+      'Transferencia entre subcuentas de agencias diferentes con acceso autorizado',
+      'Remapeo de identificadores y revisión de dependencias antes de importar',
+      'Sin enviar tokens ni credenciales de GoHighLevel a servidores de terceros',
+    ],
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Instalación de la extensión en Chrome Web Store',
+        price: '0',
+        priceCurrency: 'USD',
+        url: CHROME_STORE_URL,
+        description: 'La descarga e instalación en Chrome es gratuita; el uso requiere licencia activa.',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Licencia vitalicia de lanzamiento (primeros 10 usuarios)',
+        price: '17',
+        priceCurrency: 'USD',
+        url: CHECKOUT_URL,
+        description: 'Licencia vitalicia para los primeros 10 usuarios. Siguientes etapas: US$27 anual (40 usuarios) y US$37 anual (precio oficial).',
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
       {/* Navegación minimalista */}
       <header className="gt-nav">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
@@ -803,6 +860,12 @@ export default function GhlTransferPage() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/" className="hover:text-white transition-colors">
               ideasintetica.pro
+            </Link>
+            <Link
+              href="/blog/transferir-workflows-gohighlevel"
+              className="hover:text-[#00f5c4] transition-colors"
+            >
+              Guía de workflows
             </Link>
             <a
               href={CHROME_STORE_URL}

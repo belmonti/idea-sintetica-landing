@@ -2414,6 +2414,12 @@ export default function HomePage() {
                   <a href="#funcionalidades">Automatizaciones</a>
                 </li>
                 <li>
+                  <a href="/ghl-transfer">GHL-TRANSFER (Workflows)</a>
+                </li>
+                <li>
+                  <a href="/blog/transferir-workflows-gohighlevel">Guía: Transferir workflows</a>
+                </li>
+                <li>
                   <a href="#faq">Preguntas</a>
                 </li>
               </ul>
