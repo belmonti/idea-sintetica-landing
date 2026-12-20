@@ -1,0 +1,205 @@
+/* ====================================================================
+   GHL-TRANSFER 2.0 — LANDING COMERCIAL (Idea Sintética Design System)
+   Reuses exact tokens from css/styles.css:
+   #05070c / #090d15 / #0c111c / #00f5c4 / #06b6d4 / #b4ff39 / #3b82f6
+   ==================================================================== */
+
+.gt-shell {
+  font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.gt-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(6, 9, 15, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.gt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: #03120e;
+  background: linear-gradient(135deg, #00f5c4 0%, #06b6d4 100%);
+  box-shadow: 0 8px 28px rgba(0, 245, 196, 0.28);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease;
+}
+
+.gt-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0, 245, 196, 0.42);
+  filter: brightness(1.05);
+}
+
+.gt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+  background: rgba(15, 21, 35, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gt-btn-secondary:hover {
+  background: rgba(24, 34, 54, 0.92);
+  border-color: rgba(0, 245, 196, 0.45);
+  transform: translateY(-2px);
+}
+
+.gt-card {
+  background: rgba(12, 17, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.gt-price-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15, 23, 38, 0.92) 0%, rgba(9, 13, 21, 0.96) 100%);
+  border: 1px solid rgba(0, 245, 196, 0.28);
+  border-radius: 24px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 245, 196, 0.08) inset,
+    0 0 60px rgba(0, 245, 196, 0.08);
+}
+
+/* Subtle animated transfer beam */
+.gt-beam-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.gt-beam-pulse {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #00f5c4, #06b6d4, transparent);
+  animation: gtBeamSlide 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes gtBeamSlide {
+  0% {
+    left: -40%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.gt-center-orb {
+  box-shadow:
+    0 0 0 1px rgba(0, 245, 196, 0.35),
+    0 0 28px rgba(0, 245, 196, 0.22);
+  animation: gtOrbPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes gtOrbPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(0, 245, 196, 0.3),
+      0 0 22px rgba(0, 245, 196, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(0, 245, 196, 0.55),
+      0 0 36px rgba(0, 245, 196, 0.32);
+  }
+}
+
+/* FAQ minimal accordion */
+.gt-faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gt-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 4px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #f8fafc;
+  transition: color 0.18s ease;
+}
+
+.gt-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.gt-faq-item summary:hover {
+  color: #00f5c4;
+}
+
+.gt-faq-plus {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 15px;
+  color: #00f5c4;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+.gt-faq-item[open] .gt-faq-plus {
+  transform: rotate(45deg);
+  background: rgba(0, 245, 196, 0.12);
+  border-color: rgba(0, 245, 196, 0.45);
+}
+
+.gt-faq-answer {
+  padding: 0 4px 20px;
+  color: #94a3b8;
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-beam-pulse,
+  .gt-center-orb {
+    animation: none;
+  }
+}
