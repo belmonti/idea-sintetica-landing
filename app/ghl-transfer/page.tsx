@@ -34,9 +34,18 @@ const CHROME_STORE_URL =
 
 const PRIVACY_URL = 'https://auth.ideasintetica.pro/privacy';
 
+// Pendiente de configuración: pegar aquí la URL real del checkout (Stripe / MercadoPago / Hotmart, etc.).
+// Mientras esté vacío, los CTA mantienen el flujo real de WhatsApp como "Obtener acceso"
+// y NO simulan un botón "Comprar ahora" sin checkout activo.
+const CHECKOUT_URL = '';
+const SUPPORT_EMAIL = 'hola@ideasintetica.pro';
+
 const ACCESS_CTA_URL = `https://wa.me/${CONFIG.whatsapp.phoneNumber}?text=${encodeURIComponent(
   'Hola, quiero obtener acceso a GHL-TRANSFER (US$17 · licencia vitalicia de lanzamiento).'
 )}`;
+
+const PRIMARY_CTA_URL = CHECKOUT_URL || ACCESS_CTA_URL;
+const PRIMARY_CTA_LABEL = CHECKOUT_URL ? 'Comprar ahora' : 'Obtener acceso';
 
 const BEFORE_ITEMS = [
   'Horas de trabajo manual',
@@ -143,8 +152,29 @@ const FAQS = [
     a: 'Una licencia activa autorizada por Idea Sintética y una sesión iniciada en las subcuentas de GoHighLevel donde quieras transferir workflows.',
   },
   {
-    q: '¿Cómo obtengo mi acceso?',
-    a: 'Pulsa «Obtener acceso» para solicitar tu licencia por WhatsApp. Al activarla, inicias sesión con tu correo y contraseña dentro de la extensión.',
+    q: '¿Cómo compro y recibo mi acceso?',
+    a: (
+      <>
+        Haz clic en «Comprar» y serás dirigido a nuestra página de pago. Después de completar tu
+        compra, recibirás tus credenciales de acceso por correo electrónico. También habilitaremos
+        un canal de soporte directo para ayudarte a acceder lo antes posible.
+      </>
+    ),
+  },
+  {
+    q: '¿Ofrecen garantía de devolución?',
+    a: (
+      <>
+        Sí. Tienes 14 días desde tu compra para solicitar el reembolso completo. Solo escríbenos a{' '}
+        <a
+          href={`mailto:${SUPPORT_EMAIL}`}
+          className="text-[#00f5c4] hover:underline underline-offset-4"
+        >
+          {SUPPORT_EMAIL}
+        </a>{' '}
+        y te devolveremos tu dinero, sin preguntas.
+      </>
+    ),
   },
 ];
 
@@ -190,12 +220,12 @@ export default function GhlTransferPage() {
               <span aria-hidden="true">↗</span>
             </a>
             <a
-              href={ACCESS_CTA_URL}
+              href={PRIMARY_CTA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#03120e] bg-[#00f5c4] hover:bg-[#34f8d2] transition-colors"
             >
-              Obtener acceso
+              {PRIMARY_CTA_LABEL}
             </a>
           </nav>
         </div>
@@ -236,12 +266,12 @@ export default function GhlTransferPage() {
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <a
-                href={ACCESS_CTA_URL}
+                href={PRIMARY_CTA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gt-btn-primary w-full sm:w-auto"
               >
-                Obtener acceso
+                {PRIMARY_CTA_LABEL}
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#demostracion" className="gt-btn-secondary w-full sm:w-auto">
@@ -680,12 +710,12 @@ export default function GhlTransferPage() {
 
             <div className="mt-7 flex flex-col gap-3">
               <a
-                href={ACCESS_CTA_URL}
+                href={PRIMARY_CTA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gt-btn-primary w-full"
               >
-                Obtener acceso
+                {PRIMARY_CTA_LABEL}
                 <span aria-hidden="true">→</span>
               </a>
               <a
@@ -696,6 +726,42 @@ export default function GhlTransferPage() {
               >
                 Instalar extensión en Chrome Web Store ↗
               </a>
+            </div>
+          </div>
+
+          {/* Garantía de devolución de 14 días */}
+          <div className="max-w-xl mx-auto mt-6 rounded-2xl bg-[#090f1d] border border-[#00f5c4]/20 px-5 py-4 sm:px-6 sm:py-5 flex items-start gap-4">
+            <span className="w-10 h-10 rounded-xl bg-[#00f5c4]/10 border border-[#00f5c4]/30 text-[#00f5c4] inline-flex items-center justify-center shrink-0 mt-0.5">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-[15px] font-bold text-white tracking-tight">
+                14 días de garantía. Sin preguntas.
+              </h3>
+              <p className="mt-1 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
+                Si GHL-TRANSFER no cumple tus expectativas, simplemente escríbenos a{' '}
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="text-[#00f5c4] hover:underline underline-offset-4 font-medium"
+                >
+                  {SUPPORT_EMAIL}
+                </a>{' '}
+                dentro de los primeros 14 días desde tu compra y te reembolsaremos tu dinero. Sin
+                preguntas.
+              </p>
             </div>
           </div>
         </section>
