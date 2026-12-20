@@ -3,22 +3,28 @@ import { CONFIG } from '../config';
 
 // Configuración manual de etapa vigente (preparado para conectar fuente real en el futuro)
 const PRICING_CONFIG = {
-  activeStageIndex: 0, // 0 = US$17 | 1 = US$27 | 2 = US$37
+  activeStageIndex: 0, // 0 = US$17 (Vitalicia) | 1 = US$27 (Anual) | 2 = US$37 (Anual)
   stages: [
     {
-      label: 'Primeros 10 compradores',
+      label: 'Primeros 10 usuarios',
       shortLabel: 'Etapa 1 · Lanzamiento',
       price: 'US$17',
+      licenseType: 'VITALICIO' as const,
+      subtitle: 'Licencia vitalicia · solo para los primeros 10 usuarios',
     },
     {
-      label: 'Siguientes 40 compradores',
+      label: 'Siguientes 40 usuarios',
       shortLabel: 'Etapa 2',
       price: 'US$27',
+      licenseType: 'ANUAL' as const,
+      subtitle: 'Licencia anual · para los siguientes 40 usuarios',
     },
     {
-      label: 'Desde el comprador #51',
-      shortLabel: 'Etapa 3 · Precio oficial',
+      label: 'Precio oficial',
+      shortLabel: 'Etapa 3 · Oficial',
       price: 'US$37',
+      licenseType: 'ANUAL' as const,
+      subtitle: 'Licencia anual · precio oficial',
     },
   ],
 };
@@ -29,46 +35,116 @@ const CHROME_STORE_URL =
 const PRIVACY_URL = 'https://auth.ideasintetica.pro/privacy';
 
 const ACCESS_CTA_URL = `https://wa.me/${CONFIG.whatsapp.phoneNumber}?text=${encodeURIComponent(
-  'Hola, quiero obtener acceso a GHL-TRANSFER (etapa de lanzamiento US$17).'
+  'Hola, quiero obtener acceso a GHL-TRANSFER (US$17 · licencia vitalicia de lanzamiento).'
 )}`;
+
+const BEFORE_ITEMS = [
+  'Horas de trabajo manual',
+  'Reconstrucción nodo por nodo',
+  'Más revisión manual',
+  'Más margen de error',
+  'Proceso repetitivo',
+];
+
+const AFTER_ITEMS = [
+  'Exportas e importas directo',
+  'Menos fricción operativa',
+  'Flujo más limpio y ordenado',
+  'Importación segura en borrador',
+  'Listo para ajustar y reutilizar',
+];
 
 const STEPS = [
   {
     number: '01',
-    title: 'Exporta la automatización',
+    title: 'Exporta',
     description:
-      'Abre el workflow en tu subcuenta de origen y descárgalo en un archivo JSON local con un clic.',
+      'Abre el workflow en origen y descarga su estructura en un JSON local.',
   },
   {
     number: '02',
-    title: 'Elige la subcuenta destino',
+    title: 'Elige destino',
     description:
-      'Ingresa a la subcuenta receptora en GoHighLevel —incluso de otra agencia— y abre un workflow vacío.',
+      'Abre un workflow vacío en la subcuenta destino, aunque sea de otra agencia.',
   },
   {
     number: '03',
-    title: 'Transfiere en borrador',
+    title: 'Transfiere',
     description:
-      'Revisa las dependencias detectadas e importa la automatización en modo borrador, lista para validar.',
+      'Revisa dependencias e importa en borrador, listo para validar y activar.',
+  },
+];
+
+const TRUST_ITEMS = [
+  {
+    title: 'Construido por Idea Sintética',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+        <path d="M2 17l10 5 10-5" />
+        <path d="M2 12l10 5 10-5" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Probado con beta testers en negocios reales',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <polyline points="16 11 18 13 22 9" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Actualizaciones continuas según cambios de la API de GoHighLevel',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+        <path d="M16 16h5v5" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Mejora continua y soporte directo',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Extensión nativa para Google Chrome',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="4" />
+        <line x1="21.17" y1="8" x2="12" y2="8" />
+        <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+        <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+      </svg>
+    ),
   },
 ];
 
 const FAQS = [
   {
     q: '¿Puedo transferir workflows entre agencias diferentes?',
-    a: 'Sí. Solo necesitas acceso autorizado a la subcuenta de origen y a la de destino en GoHighLevel. No exige permisos globales de administrador de agencia en el destino.',
+    a: 'Sí. Solo necesitas acceso autorizado en la subcuenta de origen y en la de destino, sin requerir permisos de administrador de agencia.',
   },
   {
     q: '¿Necesito instalar algo?',
-    a: 'Sí, la extensión oficial GHL-TRANSFER para Google Chrome, disponible directamente en Chrome Web Store. Todo se ejecuta de forma local en tu navegador.',
+    a: 'Sí, la extensión oficial GHL-TRANSFER para Google Chrome disponible en Chrome Web Store. Funciona directamente en tu navegador.',
   },
   {
     q: '¿Qué necesito para utilizar GHL-TRANSFER?',
-    a: 'Una cuenta activa autorizada por Idea Sintética y una sesión iniciada en las subcuentas de GoHighLevel donde quieras exportar o importar automatizaciones.',
+    a: 'Una licencia activa autorizada por Idea Sintética y una sesión iniciada en las subcuentas de GoHighLevel donde quieras transferir workflows.',
   },
   {
     q: '¿Cómo obtengo mi acceso?',
-    a: 'Pulsa «Obtener acceso» para solicitar tu licencia por WhatsApp con el equipo de Idea Sintética. Una vez activada, ingresas con tu correo y contraseña dentro de la extensión.',
+    a: 'Pulsa «Obtener acceso» para solicitar tu licencia por WhatsApp. Al activarla, inicias sesión con tu correo y contraseña dentro de la extensión.',
   },
 ];
 
@@ -129,23 +205,22 @@ export default function GhlTransferPage() {
         {/* ============================================================
             SECCIÓN 1 — HERO
            ============================================================ */}
-        <section className="max-w-[1160px] mx-auto px-5 sm:px-7 pt-14 sm:pt-20 pb-16 sm:pb-24">
+        <section className="max-w-[1160px] mx-auto px-5 sm:px-7 pt-14 sm:pt-20 pb-14 sm:pb-20">
           <div className="max-w-3xl mx-auto text-center">
-            {/* Identidad del producto */}
-            <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/[0.09] mb-7">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/[0.09] mb-7">
               <img
                 src="/assets/ghl-transfer/ghl-transfer-icon.png"
                 alt="Logo de GHL-TRANSFER"
-                width={26}
-                height={26}
-                className="w-[26px] h-[26px] rounded-md"
+                width={24}
+                height={24}
+                className="w-6 h-6 rounded-md"
               />
               <span className="font-mono text-xs font-bold tracking-wide text-white">
                 GHL-TRANSFER
               </span>
               <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-              <span className="text-[11px] font-medium text-[#00f5c4]">
-                Desde {currentStage.price} · Lanzamiento
+              <span className="text-[11px] font-semibold text-[#00f5c4]">
+                Desde {currentStage.price} · {currentStage.licenseType === 'VITALICIO' ? 'Vitalicio' : 'Anual'}
               </span>
             </div>
 
@@ -154,13 +229,12 @@ export default function GhlTransferPage() {
               <span className="text-gradient">Sin empezar de cero.</span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-xl text-slate-300/90 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p className="mt-5 text-base sm:text-xl text-slate-300/90 max-w-2xl mx-auto leading-relaxed">
               Transfiere tus automatizaciones entre cuentas de GoHighLevel, incluso de
               distintas agencias.
             </p>
 
-            {/* CTAs */}
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <a
                 href={ACCESS_CTA_URL}
                 target="_blank"
@@ -189,18 +263,17 @@ export default function GhlTransferPage() {
             </div>
           </div>
 
-          {/* Composición visual protagonista: Subcuenta A → GHL-TRANSFER → Subcuenta B */}
-          <div className="mt-12 sm:mt-16 gt-card p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+          {/* Diagrama animado protagonista */}
+          <div className="mt-12 sm:mt-16 gt-card p-5 sm:p-8 lg:p-9 relative overflow-hidden">
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00f5c4]/45 to-transparent"
               aria-hidden="true"
             />
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-6 lg:gap-8">
-              {/* Panel Origen */}
               <div className="rounded-2xl bg-[#070b14] border border-white/[0.08] p-5">
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    Subcuenta de origen
+                    Subcuenta origen
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.06] text-slate-300">
                     Agencia A
@@ -228,7 +301,6 @@ export default function GhlTransferPage() {
                 </div>
               </div>
 
-              {/* Núcleo animado GHL-TRANSFER */}
               <div className="flex flex-row lg:flex-col items-center justify-center gap-3 min-w-[140px]">
                 <div className="gt-beam-track w-16 lg:w-28" aria-hidden="true">
                   <span className="gt-beam-pulse" />
@@ -247,11 +319,10 @@ export default function GhlTransferPage() {
                 </div>
               </div>
 
-              {/* Panel Destino */}
               <div className="rounded-2xl bg-[#070b14] border border-[#00f5c4]/25 p-5">
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#00f5c4]">
-                    Subcuenta de destino
+                    Subcuenta destino
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#00f5c4]/12 text-[#00f5c4]">
                     Agencia B
@@ -285,29 +356,123 @@ export default function GhlTransferPage() {
         </section>
 
         {/* ============================================================
-            SECCIÓN 2 — DEMOSTRACIÓN
+            SECCIÓN 2 — COMPARATIVA: ANTES VS DESPUÉS
+           ============================================================ */}
+        <section className="max-w-[1160px] mx-auto px-5 sm:px-7 py-16 sm:py-24 border-t border-white/[0.06]">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f5c4] mb-3">
+              Antes vs después
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] text-white">
+              La misma automatización, dos formas de hacerlo
+            </h2>
+          </div>
+
+          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 items-stretch">
+            {/* Card izquierda: Sin GHL-TRANSFER */}
+            <div className="gt-vs-before p-7 sm:p-9 flex flex-col">
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <span className="font-mono text-xs uppercase tracking-wider text-rose-300/90">
+                  Sin GHL-TRANSFER
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase bg-rose-500/10 text-rose-300 border border-rose-400/25">
+                  Manual
+                </span>
+              </div>
+
+              <div className="mb-7">
+                <span className="text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-white/90">
+                  Horas
+                </span>
+                <p className="mt-1.5 text-xs font-mono text-slate-400">
+                  por cada automatización reconstruida
+                </p>
+              </div>
+
+              <ul className="space-y-3.5 mt-auto">
+                {BEFORE_ITEMS.map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-slate-300">
+                    <span
+                      className="w-5 h-5 rounded-full bg-rose-500/12 border border-rose-400/25 text-rose-300 inline-flex items-center justify-center shrink-0 text-xs font-bold"
+                      aria-hidden="true"
+                    >
+                      ×
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Badge central VS */}
+            <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="gt-vs-badge">VS</div>
+            </div>
+            <div className="flex md:hidden justify-center -my-3 z-20">
+              <div className="gt-vs-badge">VS</div>
+            </div>
+
+            {/* Card derecha: Con GHL-TRANSFER */}
+            <div className="gt-vs-after p-7 sm:p-9 flex flex-col relative overflow-hidden">
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00f5c4]/70 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#00f5c4]">
+                  Con GHL-TRANSFER
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase bg-[#00f5c4]/12 text-[#00f5c4] border border-[#00f5c4]/30">
+                  Directo
+                </span>
+              </div>
+
+              <div className="mb-7">
+                <span className="text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-gradient">
+                  &lt; 10 min
+                </span>
+                <p className="mt-1.5 text-xs font-mono text-slate-300/80">
+                  de origen a borrador en destino
+                </p>
+              </div>
+
+              <ul className="space-y-3.5 mt-auto">
+                {AFTER_ITEMS.map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-white">
+                    <span
+                      className="w-5 h-5 rounded-full bg-[#00f5c4]/15 border border-[#00f5c4]/35 text-[#00f5c4] inline-flex items-center justify-center shrink-0 text-[11px] font-bold"
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECCIÓN 3 — DEMOSTRACIÓN + 3 PASOS
            ============================================================ */}
         <section
           id="demostracion"
-          className="scroll-mt-24 max-w-[1160px] mx-auto px-5 sm:px-7 py-16 sm:py-24"
+          className="scroll-mt-24 max-w-[1160px] mx-auto px-5 sm:px-7 py-16 sm:py-24 border-t border-white/[0.06]"
         >
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f5c4] mb-3">
-              Demostración
+              Cómo funciona
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white">
               Así de simple funciona.
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-slate-400">
-              Subcuenta de origen{' '}
-              <span className="text-[#00f5c4] mx-1.5" aria-hidden="true">
-                →
-              </span>{' '}
+            <p className="mt-3 text-sm sm:text-base text-slate-400">
+              Origen{' '}
+              <span className="text-[#00f5c4] mx-1" aria-hidden="true">→</span>{' '}
               <span className="text-white font-semibold">GHL-TRANSFER</span>{' '}
-              <span className="text-[#00f5c4] mx-1.5" aria-hidden="true">
-                →
-              </span>{' '}
-              Subcuenta de destino
+              <span className="text-[#00f5c4] mx-1" aria-hidden="true">→</span>{' '}
+              Destino
             </p>
           </div>
 
@@ -331,57 +496,17 @@ export default function GhlTransferPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-            <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] px-4 py-3.5">
-              <p className="text-xs sm:text-sm font-semibold text-white">
-                Siempre en borrador
-              </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Nunca publica ni activa sin tu revisión.
-              </p>
-            </div>
-            <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] px-4 py-3.5">
-              <p className="text-xs sm:text-sm font-semibold text-white">
-                Transferencia local
-              </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Tus tokens de GHL no salen de tu navegador.
-              </p>
-            </div>
-            <div className="rounded-xl bg-white/[0.025] border border-white/[0.06] px-4 py-3.5">
-              <p className="text-xs sm:text-sm font-semibold text-white">
-                Remapeo de dependencias
-              </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Nuevos identificadores para evitar conflictos.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-            SECCIÓN 3 — TRES PASOS
-           ============================================================ */}
-        <section className="max-w-[1160px] mx-auto px-5 sm:px-7 py-16 sm:py-24 border-t border-white/[0.06]">
-          <div className="max-w-xl mb-12">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f5c4] mb-3">
-              Proceso real
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white">
-              Tres pasos. Sin rehacer flujos.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {/* Tres pasos compactos */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {STEPS.map((step) => (
               <div
                 key={step.number}
-                className="rounded-2xl bg-[#090e1a] border border-white/[0.07] p-7 hover:border-[#00f5c4]/30 transition-colors"
+                className="rounded-2xl bg-[#090e1a] border border-white/[0.07] p-6 hover:border-[#00f5c4]/30 transition-colors"
               >
-                <span className="font-mono text-4xl font-bold text-[#00f5c4]/90 tracking-tight block mb-5">
+                <span className="font-mono text-3xl font-bold text-[#00f5c4] tracking-tight block mb-3.5">
                   {step.number}
                 </span>
-                <h3 className="text-xl font-bold text-white tracking-tight mb-2.5">
+                <h3 className="text-lg font-bold text-white tracking-tight mb-1.5">
                   {step.title}
                 </h3>
                 <p className="text-sm text-slate-400 leading-relaxed">
@@ -393,7 +518,78 @@ export default function GhlTransferPage() {
         </section>
 
         {/* ============================================================
-            SECCIÓN 4 — PRECIO (UN SOLO PRODUCTO, TRES ETAPAS)
+            SECCIÓN 4 — CONFIANZA / CREDIBILIDAD
+           ============================================================ */}
+        <section className="max-w-[1160px] mx-auto px-5 sm:px-7 py-16 sm:py-24 border-t border-white/[0.06]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f5c4] mb-3">
+                Respaldo técnico
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white mb-9">
+                Hecho para operar en serio.
+              </h2>
+
+              <ul className="space-y-4">
+                {TRUST_ITEMS.map((item) => (
+                  <li
+                    key={item.title}
+                    className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-[#00f5c4]/25 transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-[#00f5c4]/10 border border-[#00f5c4]/25 text-[#00f5c4] inline-flex items-center justify-center shrink-0">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm sm:text-[15px] font-medium text-slate-100 leading-snug">
+                      {item.title}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Lado derecho decorativo: grid + glow + identidad */}
+            <div className="gt-tech-panel min-h-[300px] sm:min-h-[360px] p-8 flex flex-col items-center justify-center text-center">
+              <div className="gt-tech-grid" aria-hidden="true" />
+              <div className="relative z-10 flex flex-col items-center">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0a1220] border border-white/10 flex items-center justify-center shadow-lg">
+                    <img
+                      src="/assets/logo.svg"
+                      alt="Idea Sintética"
+                      width={34}
+                      height={34}
+                      className="w-[34px] h-[34px]"
+                    />
+                  </div>
+                  <span className="font-mono text-xs text-[#00f5c4]/70">×</span>
+                  <div className="w-14 h-14 rounded-2xl bg-[#0a1220] border border-[#00f5c4]/30 flex items-center justify-center gt-center-orb">
+                    <img
+                      src="/assets/ghl-transfer/ghl-transfer-icon.png"
+                      alt="GHL-TRANSFER"
+                      width={34}
+                      height={34}
+                      className="w-[34px] h-[34px] rounded-lg"
+                    />
+                  </div>
+                </div>
+
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00f5c4]">
+                  Idea Sintética Ecosystem
+                </p>
+                <p className="mt-2.5 text-lg font-bold text-white tracking-tight max-w-[260px]">
+                  Transferencia local, limpia y lista para GoHighLevel.
+                </p>
+                <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-slate-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00f5c4]" />
+                  Chrome Web Store oficial
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECCIÓN 5 — PRECIO (VITALICIO VS ANUAL)
            ============================================================ */}
         <section
           id="precio"
@@ -401,49 +597,72 @@ export default function GhlTransferPage() {
         >
           <div className="text-center max-w-xl mx-auto mb-10">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f5c4] mb-3">
-              Precio escalonado
+              Precio por etapas
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white">
               Un solo producto. Tres etapas.
             </h2>
           </div>
 
-          <div className="max-w-lg mx-auto gt-price-card p-7 sm:p-9 text-center">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#00f5c4]">
-              {currentStage.shortLabel}
-            </p>
+          <div className="max-w-xl mx-auto gt-price-card p-7 sm:p-9 text-center">
+            <div className="flex items-center justify-center gap-2.5 mb-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+                {currentStage.shortLabel}
+              </span>
+              <span
+                className={
+                  currentStage.licenseType === 'VITALICIO'
+                    ? 'gt-badge-lifetime'
+                    : 'gt-badge-annual'
+                }
+              >
+                {currentStage.licenseType}
+              </span>
+            </div>
 
-            <div className="mt-4 flex items-baseline justify-center gap-2">
+            <div className="flex items-baseline justify-center gap-2">
               <span className="text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-white">
                 {currentStage.price}
               </span>
               <span className="text-sm font-medium text-slate-400">USD</span>
             </div>
 
-            <p className="mt-2 text-sm text-slate-300">{currentStage.label}</p>
+            <p className="mt-2.5 text-sm font-medium text-[#b4ff39]">
+              {currentStage.subtitle}
+            </p>
 
-            {/* Etapas discretas */}
+            {/* Escalera de 3 etapas con etiquetas explícitas VITALICIO / ANUAL */}
             <div className="mt-7 pt-6 border-t border-white/[0.08] space-y-2.5 text-left">
               {PRICING_CONFIG.stages.map((stage, idx) => {
                 const isActive = idx === PRICING_CONFIG.activeStageIndex;
+                const isLifetime = stage.licenseType === 'VITALICIO';
                 return (
                   <div
                     key={stage.price}
-                    className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm ${
+                    className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm ${
                       isActive
-                        ? 'bg-[#00f5c4]/10 border border-[#00f5c4]/30 text-white font-semibold'
-                        : 'text-slate-400 border border-transparent'
+                        ? 'bg-[#00f5c4]/10 border border-[#00f5c4]/35 text-white font-semibold'
+                        : 'bg-white/[0.015] border border-white/[0.05] text-slate-400'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
                       <span
-                        className={`w-1.5 h-1.5 rounded-full ${
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                           isActive ? 'bg-[#00f5c4]' : 'bg-white/25'
                         }`}
                       />
-                      {stage.label}
-                    </span>
-                    <span className="font-mono font-bold whitespace-nowrap">
+                      <span className={isActive ? 'text-white' : 'text-slate-300'}>
+                        {stage.label}
+                      </span>
+                      <span className={isLifetime ? 'gt-badge-lifetime' : 'gt-badge-annual'}>
+                        {stage.licenseType}
+                      </span>
+                    </div>
+                    <span
+                      className={`font-mono font-bold whitespace-nowrap text-sm sm:text-base ${
+                        isActive ? 'text-white' : 'text-slate-300'
+                      }`}
+                    >
                       {stage.price}
                     </span>
                   </div>
@@ -451,7 +670,15 @@ export default function GhlTransferPage() {
               })}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3">
+            <p className="mt-4 text-[11.5px] text-slate-400">
+              Solo la etapa de <strong className="text-slate-200">US$17</strong> es{' '}
+              <strong className="text-[#b4ff39]">vitalicia</strong>. Las etapas de{' '}
+              <strong className="text-slate-200">US$27</strong> y{' '}
+              <strong className="text-slate-200">US$37</strong> son licencias{' '}
+              <strong className="text-[#67e8f9]">anuales</strong>.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3">
               <a
                 href={ACCESS_CTA_URL}
                 target="_blank"
@@ -470,16 +697,11 @@ export default function GhlTransferPage() {
                 Instalar extensión en Chrome Web Store ↗
               </a>
             </div>
-
-            <p className="mt-5 text-[11px] text-slate-500">
-              Acceso gestionado por Idea Sintética. Solicita tu licencia y recibe
-              instrucciones de activación.
-            </p>
           </div>
         </section>
 
         {/* ============================================================
-            SECCIÓN 5 — FAQ MÍNIMA
+            SECCIÓN 6 — FAQ MÍNIMA
            ============================================================ */}
         <section className="max-w-[780px] mx-auto px-5 sm:px-7 py-16 sm:py-24 border-t border-white/[0.06]">
           <div className="text-center mb-10">
