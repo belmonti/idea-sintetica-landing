@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { CONFIG } from '../config';
 
 // Configuración manual de etapa vigente (preparado para conectar fuente real en el futuro)
 const PRICING_CONFIG = {
@@ -34,18 +33,11 @@ const CHROME_STORE_URL =
 
 const PRIVACY_URL = 'https://auth.ideasintetica.pro/privacy';
 
-// Pendiente de configuración: pegar aquí la URL real del checkout (Stripe / MercadoPago / Hotmart, etc.).
-// Mientras esté vacío, los CTA mantienen el flujo real de WhatsApp como "Obtener acceso"
-// y NO simulan un botón "Comprar ahora" sin checkout activo.
-const CHECKOUT_URL = '';
+const CHECKOUT_URL = 'https://whop.com/checkout/plan_1edoWj64el4MX';
 const SUPPORT_EMAIL = 'hola@ideasintetica.pro';
 
-const ACCESS_CTA_URL = `https://wa.me/${CONFIG.whatsapp.phoneNumber}?text=${encodeURIComponent(
-  'Hola, quiero obtener acceso a GHL-TRANSFER (US$17 · licencia vitalicia de lanzamiento).'
-)}`;
-
-const PRIMARY_CTA_URL = CHECKOUT_URL || ACCESS_CTA_URL;
-const PRIMARY_CTA_LABEL = CHECKOUT_URL ? 'Comprar ahora' : 'Obtener acceso';
+const PRIMARY_CTA_URL = CHECKOUT_URL;
+const PRIMARY_CTA_LABEL = 'Comprar ahora';
 
 const BEFORE_ITEMS = [
   'Horas de trabajo manual',
