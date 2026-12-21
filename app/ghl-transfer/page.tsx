@@ -861,12 +861,12 @@ export default function GhlTransferPage() {
             <Link href="/" className="hover:text-white transition-colors">
               ideasintetica.pro
             </Link>
-            <Link
-              href="/blog/transferir-workflows-gohighlevel"
+            <a
+              href="https://blog.ideasintetica.pro/post/transferir-workflows-gohighlevel"
               className="hover:text-[#00f5c4] transition-colors"
             >
               Guía de workflows
-            </Link>
+            </a>
             <a
               href={CHROME_STORE_URL}
               target="_blank"
