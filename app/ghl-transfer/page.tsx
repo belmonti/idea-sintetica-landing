@@ -34,7 +34,7 @@ const CHROME_STORE_URL =
 const PRIVACY_URL = 'https://auth.ideasintetica.pro/privacy';
 
 const CHECKOUT_URL = 'https://whop.com/checkout/plan_1edoWj64el4MX';
-const SUPPORT_EMAIL = 'hola@ideasintetica.pro';
+const SUPPORT_EMAIL = 'soporte.ideasintetica@gmail.com';
 
 const PRIMARY_CTA_URL = CHECKOUT_URL;
 const PRIMARY_CTA_LABEL = 'Comprar ahora';
@@ -147,9 +147,9 @@ const FAQS = [
     q: '¿Cómo compro y recibo mi acceso?',
     a: (
       <>
-        Haz clic en «Comprar» y serás dirigido a nuestra página de pago. Después de completar tu
-        compra, recibirás tus credenciales de acceso por correo electrónico. También habilitaremos
-        un canal de soporte directo para ayudarte a acceder lo antes posible.
+        Haz clic en «Comprar ahora» para completar tu pago en Whop. Al finalizar, serás dirigido a
+        la página de agradecimiento, donde podrás solicitar tu acceso por WhatsApp; una vez
+        verificado tu pago, te entregamos manualmente tus credenciales para ingresar en la extensión.
       </>
     ),
   },
