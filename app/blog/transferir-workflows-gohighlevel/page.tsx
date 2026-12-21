@@ -98,6 +98,13 @@ export default function TransferirWorkflowsGuidePage() {
             </Link>
             <span className="hidden sm:inline text-white/20">/</span>
             <Link
+              href="/blog"
+              className="font-mono text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#00f5c4] transition-colors"
+            >
+              Blog
+            </Link>
+            <span className="hidden sm:inline text-white/20">/</span>
+            <Link
               href="/ghl-transfer"
               className="font-mono text-xs sm:text-sm font-bold text-white hover:text-[#00f5c4] transition-colors truncate"
             >
