@@ -147,9 +147,19 @@ const FAQS = [
     q: '¿Cómo compro y recibo mi acceso?',
     a: (
       <>
-        Haz clic en «Comprar ahora» para completar tu pago en Whop. Al finalizar, serás dirigido a
-        la página de agradecimiento, donde podrás solicitar tu acceso por WhatsApp; una vez
-        verificado tu pago, te entregamos manualmente tus credenciales para ingresar en la extensión.
+        Haz clic en «Comprar ahora» y completa tu pago de forma segura a través de Whop.
+        <br />
+        <br />
+        Una vez confirmado tu pago, nuestro equipo gestionará tu acceso y{' '}
+        <strong>
+          te enviaremos directamente a tu correo electrónico las credenciales para ingresar a
+          GHL-TRANSFER
+        </strong>
+        .
+        <br />
+        <br />
+        ¿Tienes alguna duda o inconveniente?{' '}
+        <strong>Siempre podrás contactarnos por WhatsApp.</strong> Estamos aquí para ayudarte.
       </>
     ),
   },
