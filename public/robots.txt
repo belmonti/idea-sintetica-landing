@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /whatsapp-is-gracias
+Disallow: /whatsapp-is-gracias/
 
 User-agent: Googlebot
 Allow: /
