@@ -22,7 +22,7 @@ export default function WhatsAppFloat({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className="group fixed bottom-6 left-6 z-50 inline-flex items-center gap-3 focus:outline-none"
+      className="group fixed bottom-6 right-6 z-50 inline-flex flex-row-reverse items-center gap-3 focus:outline-none"
     >
       <span className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white inline-flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.32)] transition-all duration-200 group-hover:scale-105 group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-[#25D366] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#05070c]">
         <svg
@@ -36,7 +36,7 @@ export default function WhatsAppFloat({
         </svg>
       </span>
       <span
-        className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-[#090e1a]/95 border border-white/[0.12] text-xs font-medium text-slate-100 whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.45)] opacity-0 -translate-x-1 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
+        className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-[#090e1a]/95 border border-white/[0.12] text-xs font-medium text-slate-100 whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.45)] opacity-0 translate-x-1 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
       >
         {label}
       </span>
