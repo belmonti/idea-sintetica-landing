@@ -134,7 +134,17 @@ const TRUST_ITEMS = [
 const FAQS = [
   {
     q: '¿Puedo transferir workflows entre agencias diferentes?',
-    a: 'Sí. Solo necesitas acceso autorizado en la subcuenta de origen y en la de destino, sin requerir permisos de administrador de agencia.',
+    a: (
+      <>
+        Sí. Solo necesitas acceso autorizado en la subcuenta de origen y en la de destino, sin
+        requerir permisos de administrador de agencia.
+        <br />
+        <br />
+        De hecho, el video demostrativo que puedes ver en esta misma página muestra una
+        transferencia real de workflows entre subcuentas pertenecientes a agencias diferentes de
+        GoHighLevel.
+      </>
+    ),
   },
   {
     q: '¿Necesito instalar algo?',
@@ -471,11 +481,14 @@ export default function GhlTransferPage() {
               </div>
 
               <div className="mb-7">
-                <span className="text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-white/90">
-                  Horas
+                <span className="block text-[2rem] sm:text-[2.35rem] lg:text-[2.5rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-white/90">
+                  1 a más de 5 horas
                 </span>
-                <p className="mt-1.5 text-xs font-mono text-slate-400">
+                <p className="mt-2 text-xs font-mono text-slate-400">
                   por cada automatización reconstruida
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Estimación ilustrativa según la complejidad del workflow.
                 </p>
               </div>
 
@@ -566,6 +579,26 @@ export default function GhlTransferPage() {
             </p>
           </div>
 
+          {/* Tres pasos compactos */}
+          <div className="mb-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {STEPS.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-2xl bg-[#090e1a] border border-white/[0.07] p-6 hover:border-[#00f5c4]/30 transition-colors"
+              >
+                <span className="font-mono text-3xl font-bold text-[#00f5c4] tracking-tight block mb-3.5">
+                  {step.number}
+                </span>
+                <h3 className="text-lg font-bold text-white tracking-tight mb-1.5">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
           <div className="gt-card p-3 sm:p-5">
             <div className="flex items-center gap-2 px-2 pb-3 border-b border-white/[0.06]">
               <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -584,26 +617,6 @@ export default function GhlTransferPage() {
                 className="w-full h-auto block"
               />
             </div>
-          </div>
-
-          {/* Tres pasos compactos */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {STEPS.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl bg-[#090e1a] border border-white/[0.07] p-6 hover:border-[#00f5c4]/30 transition-colors"
-              >
-                <span className="font-mono text-3xl font-bold text-[#00f5c4] tracking-tight block mb-3.5">
-                  {step.number}
-                </span>
-                <h3 className="text-lg font-bold text-white tracking-tight mb-1.5">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            ))}
           </div>
 
           {/* Video demostrativo compacto */}
