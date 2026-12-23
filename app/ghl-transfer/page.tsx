@@ -599,7 +599,10 @@ export default function GhlTransferPage() {
             ))}
           </div>
 
-          <div className="gt-card p-3 sm:p-5">
+          {/* Video demostrativo compacto */}
+          <DemoVideoCard />
+
+          <div className="gt-card p-3 sm:p-5 mt-10">
             <div className="flex items-center gap-2 px-2 pb-3 border-b border-white/[0.06]">
               <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
               <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -618,9 +621,6 @@ export default function GhlTransferPage() {
               />
             </div>
           </div>
-
-          {/* Video demostrativo compacto */}
-          <DemoVideoCard />
         </section>
 
         {/* ============================================================
