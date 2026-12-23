@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DemoVideoCard from './DemoVideoCard';
 
 // Configuración manual de etapa vigente (preparado para conectar fuente real en el futuro)
 const PRICING_CONFIG = {
@@ -604,6 +605,9 @@ export default function GhlTransferPage() {
               </div>
             ))}
           </div>
+
+          {/* Video demostrativo compacto */}
+          <DemoVideoCard />
         </section>
 
         {/* ============================================================
