@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: 'Centro de Respuestas | Plan Embajador — Idea Sintética',
   description:
     'Conoce a fondo el Plan Embajador de Idea Sintética: videos explicativos, beneficios incluidos, demostraciones del sistema y resolución de objeciones comerciales.',
+  alternates: {
+    canonical: 'https://ideasintetica.pro/respuestas-embajador',
+  },
   openGraph: {
     title: 'Centro de Respuestas | Plan Embajador — Idea Sintética',
     description:
@@ -25,3 +28,4 @@ export default function RespuestasEmbajadorLayout({
     </div>
   );
 }
+
